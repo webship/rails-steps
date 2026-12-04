@@ -69,7 +69,7 @@ jobs:
       - name: The secret of the run
         run: |
           for name in RAILS_DEMO_SECRET_KEY_BASE; do
-            secret="$(openssl rand -hex 24)"
+            secret="$(openssl rand -hex 64)"
             echo "::add-mask::${secret}"
             echo "${name}=${secret}" >> "$GITHUB_ENV"
           done
