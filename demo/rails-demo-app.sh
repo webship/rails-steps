@@ -116,4 +116,4 @@ RUBY
 sed -i -E 's/^(\s*config\.(assume_ssl|force_ssl) = true)/# \1  (rails-demo-app.sh: see config\/initializers\/webship_demo.rb)/' config/environments/production.rb
 bin/rails db:prepare > /dev/null
 bin/rails db:seed
-echo "The demo app ${APP}: Rails $(bin/rails -v | awk '{print $2}') on Ruby ${RUBY_VERSION}."
+echo "The demo app ${APP}: Rails $(bin/rails -v | awk '{print $2}') on Ruby $(ruby -e 'print RUBY_VERSION')."
