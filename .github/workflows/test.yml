@@ -1,0 +1,119 @@
+name: Test
+
+on:
+  push:
+    branches:
+      - 2.0.x
+  pull_request:
+    branches:
+      - 2.0.x
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# The runs of a pull request share a group, so a newer push cancels the run
+# it supersedes. Every other run (a push to 2.0.x, a run started by hand)
+# gets a group of its own: it is never queued behind another run, and never
+# cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  demo:
+    # Two lines of the framework, each a demo app generated at the run (rails new, one scaffold of made-up notes, the
+    # authentication generator; nothing of it ships in the package) on the official Ruby image by its digest
+    # (.github/scripts/build-demo.sh):
+    #   8.1.4.1  the latest;
+    #   8.0.5.2  the line before.
+    # On each: the suite twice (it leaves the demo as it found it) and the assertions that must fail.
+    name: rails-steps on Rails ${{ matrix.line }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        line: ['8.1.4.1', '8.0.5.2']
+    env:
+      HEADLESS: 'true'
+      FORCE_COLOR: '1'
+      LINE: ${{ matrix.line }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check the JSDoc examples and feature steps against the step regexes
+        run: npm run test:examples
+
+      - name: Check that a feature named on the command line runs alone
+        run: npm run test:paths
+
+      - name: Run cucumber-js dry-run (ambiguity / undefined step check)
+        run: npx cucumber-js --dry-run
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
+      # The demo's secret_key_base is made for this run only, masked in the log and never written to a file of the
+      # repository. (The accounts the suite makes get their passwords in memory, at the run.)
+      - name: The secret of the run
+        run: |
+          for name in RAILS_DEMO_SECRET_KEY_BASE; do
+            secret="$(openssl rand -hex 24)"
+            echo "::add-mask::${secret}"
+            echo "${name}=${secret}" >> "$GITHUB_ENV"
+          done
+
+      - name: Build the demo
+        run: bash .github/scripts/build-demo.sh "${LINE}"
+
+      - name: Run the test suite
+        env:
+          REPORT_NAME: cucumber_report-${{ matrix.line }}
+          WEBSHIP_REPORT_NAME: rails-steps, Rails ${{ matrix.line }}
+        run: npx cucumber-js
+
+      - name: Run it again (it leaves the demo as it found it)
+        env:
+          REPORT_NAME: cucumber_report-${{ matrix.line }}-again
+          WEBSHIP_REPORT_NAME: rails-steps, Rails ${{ matrix.line }}, again
+        run: npx cucumber-js
+
+      - name: Run the assertions that must fail
+        run: npm run test:must-fail
+
+      # The server logs the sessions' tokens it ends (32 hex digits): masked here.
+      - name: The demo's logs
+        if: failure()
+        run: docker logs --tail 150 "rails-steps-${LINE//./-}" 2>&1 | sed -E 's/[0-9a-fA-F]{32,}/…/g' || true
+
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cucumber-report-${{ matrix.line }}
+          path: tests/reports/
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Upload failure screenshots and videos
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: failure-screenshots-${{ matrix.line }}
+          # The pictures only: a capture's HTML holds what the page's fields held.
+          path: |
+            screenshots/*.png
+            videos/
+          retention-days: 14
+          if-no-files-found: ignore
