@@ -1,0 +1,71 @@
+{
+  "name": "@webship-js/rails-steps",
+  "version": "2.0.0",
+  "description": "Cucumber step definitions for Ruby on Rails apps, a plugin for webship-js (Playwright and Cucumber): steps for the conventions of a Rails app \u2014 users made and removed through the app's own console, signing in and out with its authentication generator, a scaffold's resources made, edited, destroyed with Turbo's confirm and refused with their validation errors, its notices, its session cookies' flags by the page's scheme, its CSRF refusal and health check, a password reset read from a mail catcher and followed, its development error page, and no request outside its address \u2014 every password, cookie, secret and reset token kept out of messages, failures and reports.",
+  "main": "tests/step-definitions/rails-support.js",
+  "files": [
+    "tests/step-definitions/",
+    "tests/features/",
+    "demo/",
+    "assets/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "cucumber-js --config cucumber.js",
+    "test:dry": "cucumber-js --config cucumber.js --dry-run",
+    "test:examples": "node tests/check-examples.js",
+    "test:paths": "node tests/check-paths.js",
+    "test:must-fail": "node tests/check-must-fail.js",
+    "test:chromium": "BROWSER=chromium cucumber-js --config cucumber.js",
+    "test:firefox": "BROWSER=firefox cucumber-js --config cucumber.js",
+    "test:webkit": "BROWSER=webkit cucumber-js --config cucumber.js",
+    "test:headed": "HEADLESS=false cucumber-js --config cucumber.js",
+    "generate-reports": "generate-reports",
+    "test:fast": "SLOW_MO=0 cucumber-js --config cucumber.js",
+    "demo:build": "bash .github/scripts/build-demo.sh",
+    "demo:remove": "bash .github/scripts/remove-demo.sh"
+  },
+  "keywords": [
+    "webship-js",
+    "rails",
+    "ruby-on-rails",
+    "ruby",
+    "web-framework",
+    "authentication",
+    "turbo",
+    "cucumber",
+    "cucumber-js",
+    "playwright",
+    "bdd",
+    "testing",
+    "e2e",
+    "gherkin"
+  ],
+  "author": "Webship.co",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webship/rails-steps.git"
+  },
+  "bugs": {
+    "url": "https://github.com/webship/rails-steps/issues"
+  },
+  "homepage": "https://github.com/webship/rails-steps#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">= 24.0"
+  },
+  "peerDependencies": {
+    "webship-js": "^2.0.20"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.0",
+    "webship-js": "^2.0.20"
+  },
+  "overrides": {
+    "@cucumber/cucumber": "^12"
+  }
+}
