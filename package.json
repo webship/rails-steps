@@ -1,6 +1,6 @@
 {
   "name": "@webship-js/rails-steps",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Cucumber step definitions for Ruby on Rails apps, a plugin for webship-js (Playwright and Cucumber): steps for the conventions of a Rails app — users made and removed through the app's own console, signing in and out with its authentication generator, a scaffold's resources made, edited, destroyed with Turbo's confirm and refused with their validation errors, its notices, its session cookies' flags by the page's scheme, its CSRF refusal and health check, a password reset read from a mail catcher and followed, its development error page, and no request outside its address — every password, cookie, secret and reset token kept out of messages, failures and reports.",
   "main": "tests/step-definitions/rails-support.js",
   "files": [
