@@ -1,5 +1,9 @@
 # rails-steps
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/rails-steps) · [GitHub](https://github.com/webship/rails-steps) · [Issues](https://github.com/webship/rails-steps/issues) · [Releases](https://github.com/webship/rails-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/rails-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 <p align="center"><img src="https://raw.githubusercontent.com/webship/rails-steps/2.0.x/assets/logo.svg" alt="Ruby on Rails logo: this pack supports Ruby on Rails" width="96"></p>
 
 Cucumber step definitions for Ruby on Rails apps, for [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD
@@ -37,7 +41,7 @@ No step phrase names the platform: a scenario reads `When I create a "note" in t
 ## Install
 
 ```bash
-npm install --save-dev @webship-js/rails-steps
+npm install --save-dev webship-js @webship-js/rails-steps
 ```
 
 List its step definitions in `cucumber.js`, after webship-js's own, and tell it the app's console and mail catcher:
@@ -57,6 +61,8 @@ worldParameters: {
   },
 },
 ```
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-rails`](https://webship.co/docs/webship-workspace/1.0.x/plugins/rails) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-rails#install).
 
 ## Quick start
 
@@ -160,6 +166,10 @@ give the pack a console that reaches it (`ddev exec`, `docker exec -i <container
 each followed by `bin/rails runner -`). The Webship Workspace's core runs a suite off DDEV in a tests container of its
 own that cannot reach an app's container yet ([webship/workspace#1056](https://github.com/webship/workspace/issues/1056)):
 run such a suite from the host there.
+
+## Users and roles
+
+None: the sites this covers have no sign-in, so no account is needed.
 
 ## Settings
 
